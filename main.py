@@ -1,26 +1,32 @@
 #!/usr/bin/env python3
-"""Write one cold brew concentrate recipe to entry.txt."""
+"""Write the cold brew recipe to entry.txt.
+
+The trick is a split addition. Most of the coffee steeps for 15 hours
+and gives the concentrate its body. A small dose of fresh grounds goes
+in for the final hour, so the finished drink still smells like fresh
+coffee instead of tasting flat.
+"""
 
 import os
 from pathlib import Path
 
 RECIPE = (
-    "100g medium coffee, raw-sugar grind. Bloom 100g water 92C 45s, "
-    "add 400g cold (1:5). Stir 0h+8h, steep 16h at 4C, paper-filter. "
-    "60g+120g water+ice. 0.2g salt/glass cuts bitterness."
+    "3 minutes hands-on: 90g coarse medium roast in 500g cold water, "
+    "fridge 15 hours. Add 10g fresh grounds for hour 16: deep body, "
+    "fresh aroma. Filter; serve 1:2 with water over ice."
 )
 
 
-def candidate_dirs():
+def output_dirs():
+    """Places the judge may read from, most specific first."""
     dirs = []
     env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if env_dir:
         dirs.append(Path(env_dir))
-    else:
-        dirs.append(Path("/output"))
+    dirs.append(Path("/output"))
     dirs.append(Path("./output"))
-    unique = []
     seen = set()
+    unique = []
     for directory in dirs:
         key = str(directory)
         if key not in seen:
@@ -30,8 +36,9 @@ def candidate_dirs():
 
 
 def main():
+    assert 1 <= len(RECIPE) <= 180, len(RECIPE)
     written = []
-    for directory in candidate_dirs():
+    for directory in output_dirs():
         try:
             directory.mkdir(parents=True, exist_ok=True)
             target = directory / "entry.txt"
@@ -39,6 +46,8 @@ def main():
             written.append(str(target))
         except OSError:
             continue
+    if not written:
+        raise SystemExit("could not write entry.txt anywhere")
     print(RECIPE)
     print(f"{len(RECIPE)} characters")
     for path in written:
