@@ -3,9 +3,9 @@ import os
 from pathlib import Path
 
 ENTRY = (
-    "3 min hands-on: 90g coarse medium roast in 500g cold water, "
-    "fridge 15h, then 10g fresh grounds for 1h. Paper-filter. "
-    "Serve 1:2 with water over ice: deep body, fresh aroma."
+    "90g breadcrumb-coarse medium roast, 500g cold water, jar. "
+    "Stir once, cover, fridge 14h. Paper-filter, drip dry, never "
+    "squeeze. Serve 1:2 over ice; pinch of salt kills bitterness."
 )
 
 
